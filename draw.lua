@@ -613,9 +613,9 @@ function draw.hud(car, game, track)
             local cx = tireX + t.col * spacing * 2
             local cy = dmgTireY + t.row * spacing
             local h  = dmg.tires[t.key]
-            local r, g, b = healthColor(h)
+            local tr, tg, tb = healthColor(h)
             -- Circle for tire
-            love.graphics.setColor(r, g, b, 0.9)
+            love.graphics.setColor(tr, tg, tb, 0.9)
             love.graphics.circle("fill", cx, cy + 6, 5)
             -- Flat indicator
             if dmg.flatTires[t.key] then
