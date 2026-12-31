@@ -3,7 +3,7 @@
 
 local track = {}
 local sqrt, floor, atan2, max = math.sqrt, math.floor, math.atan2, math.max
-local huge, pi = math.huge, math.pi
+local huge = math.huge
 
 -- Local seeded PRNG to avoid corrupting global math.random state
 local function makeRng(seed)

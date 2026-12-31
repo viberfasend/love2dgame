@@ -1,5 +1,8 @@
 name: CI/CD Pipeline
 
+# Pull requests and pushes to main lint, test and package the .love archive. The Linux, Windows and
+# macOS packages are built only for a release (a v*.*.* tag).
+
 # ── Triggers ─────────────────────────────────────────────────────────────────
 on:
   push:
@@ -154,6 +157,7 @@ jobs:
     name: "Build – Linux (x86_64)"
     runs-on: ubuntu-latest
     needs: package
+    if: startsWith(github.ref, 'refs/tags/v')
 
     steps:
       - name: Download .love artifact
@@ -205,6 +209,7 @@ jobs:
     name: "Build – Windows (x86_64)"
     runs-on: ubuntu-latest
     needs: package
+    if: startsWith(github.ref, 'refs/tags/v')
 
     steps:
       - name: Download .love artifact
@@ -273,6 +278,7 @@ jobs:
     name: "Build – macOS (Universal)"
     runs-on: ubuntu-latest
     needs: package
+    if: startsWith(github.ref, 'refs/tags/v')
 
     steps:
       - name: Download .love artifact
